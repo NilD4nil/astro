@@ -2,10 +2,37 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Login</title>
+  <title>Вход</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav id="menu"></nav>
+  <h1>Вход</h1>
+
+  <form id="login-form">
+    <input type="text" id="username" placeholder="Логин" required>
+    <input type="password" id="password" placeholder="Пароль" required>
+    <p id="error"></p>
+    <button type="submit">Войти</button>
+  </form>
+
   <script src="app.js"></script>
+  <script>
+    renderMenu();
+
+    document.getElementById('login-form').onsubmit = async function (e) {
+      e.preventDefault();
+      const r = await api('/login/', 'POST', {
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
+      });
+      if (r.ok) {
+        localStorage.setItem('token', r.data.token);
+        window.location.href = 'index.html';
+      } else {
+        document.getElementById('error').textContent = 'Неверный логин или пароль';
+      }
+    };
+  </script>
 </body>
 </html>

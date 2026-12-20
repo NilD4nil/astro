@@ -2,11 +2,40 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Подписки</title>
+  <title>Мои подписки</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Подписки</h1>
+  <nav id="menu"></nav>
+  <h1>Мои подписки</h1>
+  <div id="subs"></div>
+
   <script src="app.js"></script>
+  <script>
+    renderMenu();
+
+    async function load() {
+      if (!getToken()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      const r = await api('/subscriptions/');
+      let html = '';
+      r.data.forEach(function (e) {
+        html += '<div class="card">';
+        html += '<h3><a href="event.html?id=' + e.id + '">' + e.title + '</a></h3>';
+        html += '<button onclick="removeSub(' + e.id + ')">Отписаться</button>';
+        html += '</div>';
+      });
+      document.getElementById('subs').innerHTML = html;
+    }
+
+    async function removeSub(id) {
+      await api('/subscriptions/' + id + '/', 'DELETE');
+      load();
+    }
+
+    load();
+  </script>
 </body>
 </html>

@@ -6,7 +6,27 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav id="menu"></nav>
   <h1>Новости</h1>
+  <div id="news"></div>
+
   <script src="app.js"></script>
+  <script>
+    renderMenu();
+
+    async function load() {
+      const r = await api('/news/');
+      let html = '';
+      r.data.results.forEach(function (n) {
+        html += '<div class="card">';
+        html += '<h3>' + n.title + '</h3>';
+        html += '<p>' + n.text + '</p>';
+        html += '</div>';
+      });
+      document.getElementById('news').innerHTML = html;
+    }
+
+    load();
+  </script>
 </body>
 </html>

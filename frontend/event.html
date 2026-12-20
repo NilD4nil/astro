@@ -2,11 +2,39 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>События</title>
+  <title>Событие</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>События</h1>
+  <nav id="menu"></nav>
+  <div id="event"></div>
+
   <script src="app.js"></script>
+  <script>
+    renderMenu();
+
+    const id = new URLSearchParams(window.location.search).get('id');
+
+    async function subscribe() {
+      if (!getToken()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      await api('/subscriptions/', 'POST', { event: id });
+      document.getElementById('sub-btn').textContent = 'Вы подписаны';
+    }
+
+    async function load() {
+      const r = await api('/events/' + id + '/');
+      const e = r.data;
+      document.getElementById('event').innerHTML =
+        '<h1>' + e.title + '</h1>' +
+        '<p>' + e.category_name + ' | ' + e.date + '</p>' +
+        '<p>' + e.description + '</p>' +
+        '<button id="sub-btn" onclick="subscribe()">Подписаться</button>';
+    }
+
+    load();
+  </script>
 </body>
 </html>
