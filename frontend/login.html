@@ -2,23 +2,37 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вход</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav id="menu"></nav>
-  <h1>Вход</h1>
+  <header id="header"></header>
 
-  <form id="login-form">
-    <input type="text" id="username" placeholder="Логин" required>
-    <input type="password" id="password" placeholder="Пароль" required>
-    <p id="error"></p>
-    <button type="submit">Войти</button>
-  </form>
+  <main>
+    <div class="container">
+      <p class="eyebrow">Аккаунт</p>
+      <h1>Вход</h1>
+
+      <form class="form" id="login-form">
+        <label>Логин
+          <input type="text" id="username" required>
+        </label>
+        <label>Пароль
+          <input type="password" id="password" required>
+        </label>
+        <p class="error" id="error"></p>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+      <p class="form-note">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
 
   <script src="app.js"></script>
   <script>
-    renderMenu();
+    renderLayout('login');
 
     document.getElementById('login-form').onsubmit = async function (e) {
       e.preventDefault();

@@ -2,31 +2,63 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Новости</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav id="menu"></nav>
-  <h1>Новости</h1>
-  <div id="news"></div>
+  
+<header id="header"></header>
 
-  <script src="app.js"></script>
-  <script>
-    renderMenu();
+<main>
+  <div class="container">
+    <p class="eyebrow">Лента</p>
+    <h1>Новости</h1>
+    <p class="lead">Нажмите на новость, чтобы прочитать её целиком</p>
+    <div class="grid" id="news"></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</main>
 
-    async function load() {
-      const r = await api('/news/');
+<footer id="footer"></footer>
+<script src="app.js"></script>
+<script>
+renderLayout('news');
+  let page = 1;
+
+  function toggleNews(card) {
+    card.classList.toggle('open');
+  }
+
+  async function loadNews() {
+    const r = await api('/news/?page=' + page);
+    const box = document.getElementById('news');
+    if (r.data.results.length === 0) {
+      box.innerHTML = '<p class="empty">Новостей пока нет.</p>';
+    } 
+    else {
       let html = '';
       r.data.results.forEach(function (n) {
-        html += '<div class="card">';
-        html += '<h3>' + n.title + '</h3>';
-        html += '<p>' + n.text + '</p>';
-        html += '</div>';
+        html += `
+          <article class="card news-card" onclick="toggleNews(this)">
+            <div class="thumb">${imageTag(n.image_url)}</div>
+            <div class="card-body">
+              <div class="meta"><span>${formatDate(n.created_at)}</span></div>
+              <h3>${n.title}</h3>
+              <p class="news-text">${n.text}</p>
+            </div>
+          </article>`;
       });
-      document.getElementById('news').innerHTML = html;
+      box.innerHTML = html;
+    }
+    renderPager('pager', r.data, page, function (newPage) {
+      page = newPage;
+      loadNews();
+      window.scrollTo(0, 0);
+      });
     }
 
-    load();
-  </script>
+  loadNews();
+</script>
 </body>
 </html>

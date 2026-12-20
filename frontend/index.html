@@ -2,31 +2,82 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>События</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav id="menu"></nav>
-  <h1>События</h1>
-  <div id="events"></div>
+  <header id="header"></header>
+
+  <main>
+    <div class="container">
+      <p class="eyebrow">Календарь неба</p>
+      <h1>Что произойдёт на небе в ближайшее время</h1>
+      <p class="lead">Затмения, метеорные потоки, противостояния планет. Подпишитесь на события, которые не хотите пропустить.</p>
+
+      <form class="filter" id="filter-form">
+        <select id="category">
+          <option value="">Все категории</option>
+        </select>
+        <button class="btn" type="submit">Показать</button>
+      </form>
+
+      <div class="grid" id="events"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
 
   <script src="app.js"></script>
   <script>
-    renderMenu();
+    renderLayout('events');
 
-    async function load() {
-      const r = await api('/events/');
-      let html = '';
-      r.data.results.forEach(function (e) {
-        html += '<div class="card">';
-        html += '<h3><a href="event.html?id=' + e.id + '">' + e.title + '</a></h3>';
-        html += '<p>' + e.category_name + '</p>';
-        html += '</div>';
+    let page = 1;
+
+    async function loadCategories() {
+      const r = await api('/categories/');
+      const select = document.getElementById('category');
+      r.data.forEach(function (c) {
+        const option = document.createElement('option');
+        option.value = c.id;
+        option.textContent = c.name;
+        select.append(option);
       });
-      document.getElementById('events').innerHTML = html;
     }
 
-    load();
+    async function loadEvents() {
+      const category = document.getElementById('category').value;
+      let url = '/events/?page=' + page;
+      if (category) {
+        url += '&category=' + category;
+      }
+      const r = await api(url);
+      const box = document.getElementById('events');
+      if (r.data.results.length === 0) {
+        box.innerHTML = '<p class="empty">Событий не найдено.</p>';
+      } else {
+        let html = '';
+        r.data.results.forEach(function (e) {
+          html += eventCard(e);
+        });
+        box.innerHTML = html;
+      }
+      renderPager('pager', r.data, page, function (newPage) {
+        page = newPage;
+        loadEvents();
+        window.scrollTo(0, 0);
+      });
+    }
+
+    document.getElementById('filter-form').onsubmit = function (e) {
+      e.preventDefault();
+      page = 1;
+      loadEvents();
+    };
+
+    loadCategories();
+    loadEvents();
   </script>
 </body>
 </html>

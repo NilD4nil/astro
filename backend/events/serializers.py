@@ -13,10 +13,10 @@ class EventSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Event
-        fields = ['id', 'title', 'description', 'date', 'category', 'category_name']
+        fields = ['id', 'title', 'description', 'date', 'image_url','category', 'category_name']
 
 
 class NewsSerializer(serializers.ModelSerializer):
     class Meta:
         model = News
-        fields = ['id', 'title', 'text', 'created_at']
+        fields = ['id', 'title', 'text', 'image_url','created_at']

@@ -13,6 +13,7 @@ class Event(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField()
     date = models.DateTimeField()
+    image_url = models.URLField(max_length=500, blank=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
     def __str__(self):
@@ -22,6 +23,7 @@ class Event(models.Model):
 class News(models.Model):
     title = models.CharField(max_length=200)
     text = models.TextField()
+    image_url = models.URLField(max_length=500, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

@@ -2,39 +2,85 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Событие</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>События</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav id="menu"></nav>
-  <div id="event"></div>
 
-  <script src="app.js"></script>
-  <script>
-    renderMenu();
+<header id="header"></header>
+
+<main>
+  <div class="container">
+    <a href="index.html" class="back">Все события</a>
+    <div class="detail" id="event"></div>
+  </div>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="app.js"> </script>
+<script>
+    renderLayout('events');
 
     const id = new URLSearchParams(window.location.search).get('id');
+    let subscribed = false;
 
-    async function subscribe() {
+    function updateButton() {
+      const button = document.getElementById('sub-btn');
+      if (subscribed) {
+        button.textContent = 'Вы подписаны - отписаться';
+        button.className = 'btn ghost';
+      } else {
+        button.textContent = 'Подписаться на событие';
+        button.className = 'btn';
+      }
+    }
+
+    async function toggle() {
       if (!getToken()) {
         window.location.href = 'login.html';
         return;
       }
-      await api('/subscriptions/', 'POST', { event: id });
-      document.getElementById('sub-btn').textContent = 'Вы подписаны';
+      if (subscribed) {
+        await api('/subscriptions/' + id + '/', 'DELETE');
+      } else {
+        await api('/subscriptions/', 'POST', { event: id });
+      }
+      subscribed = !subscribed;
+      updateButton();
     }
 
     async function load() {
       const r = await api('/events/' + id + '/');
+      const box = document.getElementById('event');
+      if (!r.ok) {
+        box.innerHTML = '<p class="empty">Событие не найден</p>';
+        return;
+      }
       const e = r.data;
-      document.getElementById('event').innerHTML =
-        '<h1>' + e.title + '</h1>' +
-        '<p>' + e.category_name + ' | ' + e.date + '</p>' +
-        '<p>' + e.description + '</p>' +
-        '<button id="sub-btn" onclick="subscribe()">Подписаться</button>';
+      if (getToken()) {
+        const s = await api('/subscriptions/');
+        s.data.forEach(function (item) {
+          if (item.id === e.id) {
+            subscribed = true;
+          }
+        });
+      }
+      let image = '';
+      if (e.image_url) {
+        image = '<img class="detail-img" src="' + e.image_url + '" alt="" onerror="this.style.display=\'none\'">';
+      }
+      box.innerHTML = `
+        <p class="eyebrow">${e.category_name}</p>
+        <h1>${e.title}</h1>
+        <p class="detail-meta">${formatDate(e.date)} · ${formatTime(e.date)}</p>
+        ${image}
+        <p class="description">${e.description}</p>
+        <button id="sub-btn" class="btn" onclick="toggle()"></button>`;
+      updateButton();
     }
 
-    load();
-  </script>
+    load();</script>
 </body>
 </html>
