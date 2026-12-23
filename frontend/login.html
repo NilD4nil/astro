@@ -34,7 +34,7 @@
   <script>
     renderLayout('login');
 
-    document.getElementById('login-form').onsubmit = async function (e) {
+    document.getElementById('login-form').onsubmit = async function (e) {    //отправляет логин и пароль, при успехе сохраняет токен в localStorage
       e.preventDefault();
       const r = await api('/login/', 'POST', {
         username: document.getElementById('username').value,

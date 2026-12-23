@@ -1,19 +1,19 @@
-const API = 'http://127.0.0.1:8000/api';
+const API = 'http://127.0.0.1:8000/api'; // Адрес бэкенда
 
-function getToken() {
+function getToken() {                   // Достаёт токен из памяти браузера
     return localStorage.getItem('token');
 }
 
-async function api(path, method, body) {
+async function api(path, method, body) {    // отправляет запрос на сервер с помощью fetch и возвращает ответ
     const headers = { 'Content-Type': 'application/json' };
     const token = getToken();
     const isAuthPath = path === '/login/' || path === '/register/';
-        if (token && !isAuthPath) {
+        if (token && !isAuthPath) {         //Если пользователь вошёл, добавляю токен в заголовок authorization, чтобы сервер узнал кто это
             headers['Authorization'] = 'Token ' + token;
   }
     const options = { method: method || 'GET', headers: headers };
         if (body) {
-            options.body = JSON.stringify(body);
+            options.body = JSON.stringify(body);    // данные в текст json (JSON.stringify), чтобы отправить на сервер
   }
     const response = await fetch(API + path, options);
         if (response.status === 401 && token && !isAuthPath) {
@@ -41,18 +41,18 @@ function formatTime(iso) {
         minute: '2-digit'
   });
 }
-function imageTag(url) {
+function imageTag(url) {    //HTML-тег картинки
   if (!url) {
     return '';
   }
   return '<img src="' + url + '" alt="" onerror="this.style.display=\'none\'">';
 }
 
-function eventCard(e) {
+function eventCard(e) {     // Для сбора html плитки события с помощью шаблонной строки
   return `
-    <a class="card" href="event.html?id=${e.id}">
-        <div class="thumb">${imageTag(e.image_url)}</div>
-        <div class="card-body">
+    <a class= "card" href = "event.html?id = ${e.id}">
+        <div class= "thumb"> ${imageTag(e.image_url)}</div>
+        <div class= "card-body">
             <div class="meta">
             <span class="tag">${e.category_name}</span>
             <span>${formatDate(e.date)}</span>
@@ -61,7 +61,6 @@ function eventCard(e) {
         </div>
     </a>`;
 }
-
 function renderPager(boxId, data, page, goTo) {
     const box = document.getElementById(boxId);
     box.innerHTML = '';
@@ -87,8 +86,7 @@ function renderPager(boxId, data, page, goTo) {
     };
     box.append(prev, info, next);
 }
-
-function renderLayout(active) {
+function renderLayout(active) {         // Рисует шапку и меню на странице с помощью innerHTML
     const logged = getToken();
     let items = [
         ['index.html', 'events', 'События'],
@@ -113,7 +111,7 @@ function renderLayout(active) {
         <a href="index.html" class="brand">Звёздный календарь</a>
         <nav class="links">${links}</nav>
         </div>`;
-    const logout = document.getElementById('logout');
+    const logout = document.getElementById('logout');       // удаление токена из памяти браузера (выход)
     if (logout) {
         logout.onclick = function (e) {
         e.preventDefault();

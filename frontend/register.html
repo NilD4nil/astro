@@ -37,7 +37,7 @@
 <script>
 renderLayout('register');
 
-document.getElementById('register-form').onsubmit = async function (e) {
+document.getElementById('register-form').onsubmit = async function (e) {  //сверяет два пароля, отправляет данные, при успехе сохраняет токен
   e.preventDefault();
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;

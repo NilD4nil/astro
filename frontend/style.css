@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap');
 
 :root {
-  --bg: #0a0d14;
+  --bg: #0a0d14; /* Цвета сайта записаны один раз в переменных (--bg, --accent) */
   --panel: #111624;
   --line: #232b40;
   --text: #ebe8e0;
@@ -102,12 +102,16 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Сетка плиток, колонки по 320 px */
   gap: 24px;
   margin-top: 32px;
 }
 
-.filter + .grid {
+.filter {
+  margin-top: 0;
+}
+
+.grid {
   margin-top: 0;
 }
 
@@ -200,7 +204,7 @@ h1 {
   filter: brightness(1.1);
 }
 
-.btn.ghost {
+.btn.ghost {      /* вид кнопки - прозрачная с рамкой. */
   background: transparent;
   color: var(--text);
   border-color: var(--line);
@@ -331,7 +335,7 @@ select:focus {
   color: var(--accent);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px) { /* директива (медиазапрос), которая подстраивается под размер*/
   .links {
     gap: 14px;
     font-size: 13px;

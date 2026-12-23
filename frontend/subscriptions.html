@@ -23,7 +23,7 @@
 
 <script>
     renderLayout('subs');
-    async function load() {
+    async function load() {       //загружает подписки пользователя
       if (!getToken()) {
         window.location.href = 'login.html';
         return;
@@ -45,7 +45,7 @@
       box.innerHTML = html;
     }
 
-    async function removeSub(id) {
+    async function removeSub(id) {          // отписывает и перерисовывает список
       await api('/subscriptions/' + id + '/', 'DELETE');
       load();
     }

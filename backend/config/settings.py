@@ -130,12 +130,15 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+#Разрешение фронтенду с другого адреса обращаться к Api
 CORS_ALLOW_ALL_ORIGINS = True
 
+# Настройки DRf
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 6,
-    'DEFAULT_AUTHENTICATION_CLASSES': [
+    'PAGE_SIZE': 6, #Постраничный вывод, по 6 записей
+    #Как сервер узнаёт пользователя: по токену или по сессии 
+    'DEFAULT_AUTHENTICATION_CLASSES': [ 
         'rest_framework.authentication.TokenAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ],

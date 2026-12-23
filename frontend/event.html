@@ -27,7 +27,7 @@
     let subscribed = false;
 
     function updateButton() {
-      const button = document.getElementById('sub-btn');
+      const button = document.getElementById('sub-btn');    //берёт номер события из адреса страницы (event.html?id=3)
       if (subscribed) {
         button.textContent = 'Вы подписаны - отписаться';
         button.className = 'btn ghost';
@@ -37,7 +37,7 @@
       }
     }
 
-    async function toggle() {
+    async function toggle() {          // Подписывает (POST) или отписывает (DELETE) через api(). Без входа отправляет на страницу входа
       if (!getToken()) {
         window.location.href = 'login.html';
         return;
@@ -51,7 +51,7 @@
       updateButton();
     }
 
-    async function load() {
+    async function load() {           	// Загружает событие, проверяет по списку подписок, подписан ли пользователь, и рисует страницу
       const r = await api('/events/' + id + '/');
       const box = document.getElementById('event');
       if (!r.ok) {

@@ -26,7 +26,6 @@
       <div class="pager" id="pager"></div>
     </div>
   </main>
-
   <footer id="footer"></footer>
 
   <script src="app.js"></script>
@@ -35,7 +34,7 @@
 
     let page = 1;
 
-    async function loadCategories() {
+    async function loadCategories() {       //Заполняет список категоорий данными из api
       const r = await api('/categories/');
       const select = document.getElementById('category');
       r.data.forEach(function (c) {
@@ -46,7 +45,7 @@
       });
     }
 
-    async function loadEvents() {
+    async function loadEvents() {         // Запрашивает события у api и рисует плитки через eventCard
       const category = document.getElementById('category').value;
       let url = '/events/?page=' + page;
       if (category) {

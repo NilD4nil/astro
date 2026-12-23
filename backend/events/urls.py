@@ -2,6 +2,7 @@ from django.urls import path
 from rest_framework.authtoken.views import obtain_auth_token
 from . import views
 
+# Адреса api: с помощью path связываю адрес с классом из views
 urlpatterns = [
     path('categories/', views.CategoryList.as_view()),
     path('events/', views.EventList.as_view()),
